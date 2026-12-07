@@ -2,6 +2,21 @@
 
 Checklist de qué hacer y por qué. El código está en `snippets.md`.
 
+# Proceso de EDA — Python / pandas
+
+**Sirve para:**
+- Datos tabulares (filas x columnas) en CSV, Excel o Parquet.
+- Hay una o varias tablas relacionadas por IDs.
+- Hacer un análisis descriptivo/exploratorio (responder preguntas con datos).
+- Trabajo en Jupyter con Python + pandas.
+
+**NO sirve (o solo en parte):**
+- Datos no tabulares (imágenes, texto libre, audio, series temporales complejas).
+- SQL / NoSQL / R / Excel puro → el concepto vale, la mecánica no.
+- Modelado de ML (predicción, clasificación, clustering) → eso va después del EDA.
+- Big data (Spark, BigQuery, millones de filas que no caben en memoria).
+- Producción / pipelines automáticos.
+
 ---
 
 ## 0. Antes de tocar código
