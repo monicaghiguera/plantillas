@@ -276,6 +276,34 @@ tmp[tmp["_merge"] == "left_only"]                        # ver huérfanos
 
 # ¿Clave única?
 df[col].is_unique
+## Detectar claves (columnas únicas)
+
+```python
+# Una columna concreta
+df[col].is_unique                    # True/False
+
+# Comprobar todas las columnas *_id de todas las tablas
+for nombre, df in tablas.items():
+    print(nombre)
+    for col in df.columns:
+        if col.endswith("_id"):
+            print(f"  {col}: is_unique={df[col].is_unique}, "
+                  f"únicos={df[col].nunique()}, filas={len(df)}")
+    print()
+
+# Todas las columnas de una tabla (no solo las *_id)
+for col in df.columns:
+    print(f"{col}: is_unique={df[col].is_unique}, únicos={df[col].nunique()}")
+
+# Clave compuesta (varias columnas juntas)
+df.duplicated(subset=["order_id", "order_item_id"]).sum() == 0   # True si es única
+df.groupby(["order_id", "order_item_id"]).size().max() == 1     # True si es única
+
+## Qué hace cada cosa
+
+- **`df[col].is_unique`** → ¿esta columna no tiene repetidos?
+- **El bucle con `endswith("_id")`** → recorre todas las tablas y te dice qué IDs son clave.
+- **`df.duplicated(subset=[...])`** → para claves compuestas (varias columnas juntas).
 
 # Cardinalidad
 df.groupby(col).size().describe()
