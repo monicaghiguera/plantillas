@@ -102,6 +102,24 @@ df.drop_duplicates()
 df.duplicated(subset=["col1", "col2"]).sum()   # duplicados por columnas
 ```
 
+## Valores imposibles
+```python
+(df["col"] < 0).sum()                                    # negativos
+(df["col"] == 0).sum()                                   # ceros
+(df["col"] > 100).sum()                                  # fuera de rango
+(pd.to_datetime(df["fecha"]) > pd.Timestamp.today()).sum()  # futuras
+
+df[df["col"] < 0]                                        # ver las filas
+```
+
+## Outliers (mirar, no borrar)
+```python
+df["col"].describe()                                     # min, cuartiles, max
+df["col"].quantile([0.01, 0.99])                         # percentiles 1% y 99%
+df[df["col"] > df["col"].quantile(0.99)]                 # ver el 1% superior
+df["col"].clip(0, limite)                                # recortar (si decides)
+```
+
 ## Tipos y conversiones
 ```python
 df["col"].astype(int)
