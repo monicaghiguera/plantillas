@@ -114,10 +114,10 @@ for nombre, df in tablas.items():
 
 ### 4.1 Nulos
 ```python
-df.isnull().sum()
-df.isnull().sum().sort_values(ascending=False)
-df.isnull().mean() * 100
-df[df["col"].isnull()]
+df["col"] = df["col"].fillna(0)
+df["col"] = df["col"].fillna(df["col"].median())
+df["col"] = df["col"].fillna(df["col"].mode()[0])
+df["col"] = df["col"].fillna("unknown")
 ```
 
 ### 4.2 Duplicados
